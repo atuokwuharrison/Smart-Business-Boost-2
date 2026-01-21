@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keep Your Best Technicians | Retention Consulting for Home Service Businesses</title>
+  <meta name="description" content="Reduce technician turnover, retain skilled labor, and stop the 90-day churn cycle with proven hiring, onboarding, and retention systems for home service businesses." />
+  <style>
+    :root{
+      --navy:#0B1F3B;
+      --navy-2:#102A4A;
+      --mustard:#F2B705;
+      --mustard-2:#D99A00;
+      --ink:#0F172A;
+      --muted:#475569;
+      --bg:#F7FAFF;
+      --card:#FFFFFF;
+      --ring: rgba(242,183,5,.25);
+      --shadow: 0 16px 40px rgba(11,31,59,.12);
+      --shadow-2: 0 10px 24px rgba(11,31,59,.10);
+      --radius: 18px;
+      --max: 1120px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--ink);
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(242,183,5,.16), transparent 60%),
+                  radial-gradient(900px 600px at 95% 10%, rgba(11,31,59,.18), transparent 55%),
+                  var(--bg);
+      line-height:1.45;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding: 0 20px;}
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(247,250,255,.75);
+      border-bottom: 1px solid rgba(15,23,42,.08);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .logo{
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      position: relative;
+      box-shadow: var(--shadow-2);
+    }
+    .logo:after{
+      content:"";
+      position:absolute;
+      inset: 9px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(242,183,5,1), rgba(242,183,5,.65));
+      clip-path: polygon(12% 55%, 36% 78%, 88% 24%, 78% 14%, 36% 58%, 22% 44%);
+    }
+    .navlinks{display:flex; gap: 18px; align-items:center; color: var(--muted); font-weight:600;}
+    .navlinks a{ text-decoration:none; padding: 8px 10px; border-radius: 10px; }
+    .navlinks a:hover{ background: rgba(11,31,59,.06); color: var(--ink); }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(15,23,42,.10);
+      text-decoration:none;
+      font-weight: 800;
+      letter-spacing: -.01em;
+      cursor:pointer;
+      transition: transform .08s ease, box-shadow .12s ease, background .12s ease;
+      box-shadow: 0 8px 16px rgba(11,31,59,.10);
+      background: var(--card);
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow-2); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn-primary{
+      background: linear-gradient(135deg, var(--mustard), var(--mustard-2));
+      border-color: rgba(217,154,0,.65);
+      color: #111827;
+      box-shadow: 0 14px 28px rgba(242,183,5,.22);
+    }
+    .btn-primary:hover{ box-shadow: 0 16px 34px rgba(242,183,5,.28); }
+
+    .btn-ghost{
+      background: rgba(11,31,59,.06);
+      border-color: rgba(11,31,59,.14);
+      color: var(--navy);
+    }
+
+    /* Hero */
+    .hero{padding: 62px 0 30px;}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    .kicker{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(11,31,59,.08);
+      border: 1px solid rgba(11,31,59,.12);
+      color: var(--navy);
+      font-weight: 800;
+      width: fit-content;
+    }
+    .kicker .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--mustard);
+      box-shadow: 0 0 0 6px rgba(242,183,5,.18);
+    }
+    h1{
+      margin: 14px 0 12px;
+      font-size: clamp(34px, 4.2vw, 54px);
+      line-height:1.04;
+      letter-spacing: -.04em;
+      color: var(--navy);
+    }
+    .lead{
+      margin: 0 0 18px;
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+    .hero-actions{display:flex; gap: 12px; flex-wrap: wrap; margin: 16px 0 10px;}
+
+    .trust{
+      display:flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items:center;
+      color: var(--muted);
+      margin-top: 10px;
+      font-weight: 700;
+    }
+    .trust .pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(15,23,42,.08);
+      box-shadow: 0 10px 22px rgba(11,31,59,.06);
+    }
+    .trust svg{width:18px;height:18px; color: var(--navy);}
+
+    .card{
+      background: rgba(255,255,255,.85);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Right-side hero panel */
+    .panel{
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(11,31,59,.96), rgba(16,42,74,.92));
+      color: #E8EEF9;
+      border: 1px solid rgba(11,31,59,.22);
+    }
+    .panel:before{
+      content:"";
+      position:absolute;
+      width: 520px;
+      height: 520px;
+      right: -260px;
+      top: -240px;
+      background: radial-gradient(circle at 30% 30%, rgba(242,183,5,.55), transparent 60%);
+      filter: blur(2px);
+    }
+    .panel:after{
+      content:"";
+      position:absolute;
+      width: 440px;
+      height: 440px;
+      left: -220px;
+      bottom: -240px;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.14), transparent 62%);
+    }
+    .panel-inner{position:relative; z-index:2;}
+    .panel h3{margin: 2px 0 8px; font-size: 18px; letter-spacing: -.01em;}
+    .panel p{margin: 0 0 14px; color: rgba(232,238,249,.88);}
+
+    form{display:grid; gap: 10px; margin-top: 10px;}
+    .field{display:grid; gap: 6px;}
+    label{font-weight: 800; font-size: 13px; color: rgba(232,238,249,.92);}
+    input, select, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(232,238,249,.16);
+      background: rgba(255,255,255,.06);
+      color: #F8FAFC;
+      outline:none;
+    }
+    input::placeholder, textarea::placeholder{color: rgba(248,250,252,.65)}
+    input:focus, select:focus, textarea:focus{ box-shadow: 0 0 0 6px var(--ring); border-color: rgba(242,183,5,.7); }
+    textarea{min-height: 92px; resize: vertical;}
+
+    .fineprint{font-size: 12px; color: rgba(232,238,249,.78); margin-top: 8px;}
+
+    /* Sections */
+    section{padding: 46px 0;}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap: 16px; margin-bottom: 16px;}
+    .section-title h2{margin:0; font-size: 28px; letter-spacing: -.02em; color: var(--navy);} 
+    .section-title p{margin:0; color: var(--muted); font-weight: 650; max-width: 62ch;}
+
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;}
+    .grid-2{display:grid; grid-template-columns: repeat(2, 1fr); gap: 14px;}
+
+    .mini{
+      padding: 18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(15,23,42,.08);
+      box-shadow: 0 10px 22px rgba(11,31,59,.06);
+    }
+    .mini h4{margin: 0 0 6px; color: var(--navy); letter-spacing: -.01em;}
+    .mini p{margin: 0; color: var(--muted);}
+
+    .icon{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(242,183,5,.18);
+      border: 1px solid rgba(242,183,5,.35);
+      margin-bottom: 10px;
+    }
+    .icon svg{width: 20px; height: 20px; color: var(--navy);}
+
+    /* Problem block */
+    .problem{
+      background: linear-gradient(180deg, rgba(11,31,59,.06), rgba(242,183,5,.06));
+      border-top: 1px solid rgba(15,23,42,.06);
+      border-bottom: 1px solid rgba(15,23,42,.06);
+    }
+    .stats{display:grid; grid-template-columns: repeat(3,1fr); gap: 14px;}
+    .stat{
+      padding: 18px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(15,23,42,.08);
+      box-shadow: 0 10px 22px rgba(11,31,59,.06);
+    }
+    .stat .num{font-size: 28px; font-weight: 900; color: var(--navy); letter-spacing: -.03em;}
+    .stat .lbl{color: var(--muted); font-weight: 750;}
+
+    /* Offer */
+    .offer{
+      border-radius: calc(var(--radius) + 8px);
+      overflow:hidden;
+      border: 1px solid rgba(15,23,42,.08);
+      box-shadow: var(--shadow);
+      background: rgba(255,255,255,.92);
+    }
+    .offer-top{
+      padding: 22px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(11,31,59,.98), rgba(16,42,74,.92));
+      color: #E8EEF9;
+    }
+    .offer-top h3{margin:0; font-size: 20px;}
+    .offer-top p{margin: 6px 0 0; color: rgba(232,238,249,.85);}
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(242,183,5,.18);
+      border: 1px solid rgba(242,183,5,.35);
+      color: #FFF7DB;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .offer-body{padding: 18px 22px 22px;}
+    .list{display:grid; gap: 10px; margin: 10px 0 0; padding:0; list-style:none;}
+    .list li{display:flex; gap: 10px; align-items:flex-start; color: var(--muted); font-weight: 650;}
+    .list svg{width:20px;height:20px; color: var(--navy); margin-top: 1px; flex: 0 0 auto;}
+
+    /* Process */
+    .steps{display:grid; grid-template-columns: repeat(4,1fr); gap: 12px;}
+    .step{padding: 16px; border-radius: var(--radius); background: rgba(255,255,255,.92); border: 1px solid rgba(15,23,42,.08); box-shadow: 0 10px 22px rgba(11,31,59,.06);} 
+    .step .n{width:30px;height:30px;border-radius:12px;background: rgba(242,183,5,.22); border: 1px solid rgba(242,183,5,.40); display:flex; align-items:center; justify-content:center; font-weight: 900; color: var(--navy); margin-bottom: 10px;}
+    .step h4{margin: 0 0 6px; color: var(--navy);} 
+    .step p{margin: 0; color: var(--muted);} 
+
+    /* FAQ */
+    details{
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(15,23,42,.08);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 10px 22px rgba(11,31,59,.06);
+    }
+    details + details{margin-top: 10px;}
+    summary{cursor:pointer; font-weight: 900; color: var(--navy);} 
+    details p{color: var(--muted); margin: 10px 0 0;}
+
+    /* Footer CTA */
+    .cta{
+      background: linear-gradient(135deg, rgba(11,31,59,.98), rgba(16,42,74,.92));
+      color: #E8EEF9;
+      border-top: 1px solid rgba(15,23,42,.10);
+      border-bottom: 1px solid rgba(15,23,42,.10);
+    }
+    .cta-box{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+      padding: 26px 0;
+    }
+    .cta-box h2{margin: 0 0 6px; font-size: 26px;}
+    .cta-box p{margin: 0; color: rgba(232,238,249,.84); max-width: 70ch;}
+
+    footer{padding: 26px 0 40px; color: var(--muted);}
+    footer .cols{display:flex; justify-content:space-between; gap: 16px; flex-wrap:wrap;}
+    .small{font-size: 12px;}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr;}
+      .steps{grid-template-columns: 1fr 1fr;}
+      .grid-3{grid-template-columns: 1fr;}
+      .grid-2{grid-template-columns: 1fr;}
+      .stats{grid-template-columns: 1fr;}
+      .navlinks{display:none;}
+    }
+    @media (max-width: 520px){
+      .cta-box{flex-direction:column; align-items:flex-start;}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand" aria-label="Brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <div style="font-size:14px; color: var(--muted); font-weight:800;">Technician Retention</div>
+            <div style="font-size:15px; color: var(--navy);">Systems for Home Service Teams</div>
+          </div>
+        </div>
+        <nav class="navlinks" aria-label="Primary navigation">
+          <a href="#services">Services</a>
+          <a href="#process">How it works</a>
+          <a href="#resources">Resources</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn btn-primary" href="#book">Book a call</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+
+          <div>
+            <div class="kicker"><span class="dot" aria-hidden="true"></span>Stop the 90-day technician churn</div>
+            <h1>Retain skilled technicians and protect your margins.</h1>
+            <p class="lead">
+              Recruiting is hard, and losing staff fast makes it worse. I help home service business owners build hiring, onboarding, and retention systems that keep technicians longer and reduce turnover.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#book">Get a retention plan</a>
+              <a class="btn btn-ghost" href="#services">See services</a>
+            </div>
+
+            <div class="trust" aria-label="Trust indicators">
+              <span class="pill">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3 9-7 10C8 21 5 17 5 12V6l7-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Practical systems, not theory
+              </span>
+              <span class="pill">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Built for HVAC, plumbing, electrical, cleaning, and more
+              </span>
+              <span class="pill">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"/></svg>
+                Fast wins in 7 to 30 days
+              </span>
+            </div>
+          </div>
+
+          <aside class="card panel" id="book" aria-label="Lead capture form">
+            <div class="panel-inner">
+              <h3>Book a free retention audit</h3>
+              <p>Tell me what is happening, and I will map the quickest path to keeping techs past 90 days.</p>
+
+              <form onsubmit="return handleSubmit(event)">
+                <div class="field">
+                  <label for="name">Your name</label>
+                  <input id="name" name="name" placeholder="Jane Smith" required />
+                </div>
+                <div class="field">
+                  <label for="company">Company</label>
+                  <input id="company" name="company" placeholder="ABC Plumbing" required />
+                </div>
+                <div class="field">
+                  <label for="email">Work email</label>
+                  <input id="email" name="email" type="email" placeholder="jane@company.com" required />
+                </div>
+                <div class="field">
+                  <label for="trade">Trade</label>
+                  <select id="trade" name="trade" required>
+                    <option value="" selected disabled>Select one</option>
+                    <option>HVAC</option>
+                    <option>Plumbing</option>
+                    <option>Electrical</option>
+                    <option>Cleaning</option>
+                    <option>Landscaping</option>
+                    <option>Pest control</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="message">What is your biggest retention issue right now?</label>
+                  <textarea id="message" name="message" placeholder="Example: New hires quit after 2–6 weeks. We need a better onboarding and pay progression." required></textarea>
+                </div>
+                <button class="btn btn-primary" type="submit">Get my retention audit</button>
+                <div class="fineprint">No spam. I will respond within one business day.</div>
+              </form>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="problem">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>The real problem is not hiring.</h2>
+          <p>Your business bleeds money when technicians leave early. You pay for job ads, interviews, training time, and missed jobs, and then the cycle repeats.</p>
+        </div>
+
+        <div class="stats" aria-label="Problem stats">
+          <div class="stat">
+            <div class="num">90 days</div>
+            <div class="lbl">Many teams lose technicians inside the first three months</div>
+          </div>
+          <div class="stat">
+            <div class="num">High churn</div>
+            <div class="lbl">Constant recruiting keeps owners stuck in training mode</div>
+          </div>
+          <div class="stat">
+            <div class="num">69%</div>
+            <div class="lbl">Say hiring and retention is extremely painful</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Services that keep techs longer</h2>
+          <p>Choose a focused engagement or stack them into a full retention system.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="mini">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h10M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h4>Hiring system rebuild</h4>
+            <p>Attract better applicants with a role scorecard, stronger job ads, structured interviews, and a clean selection process.</p>
+          </div>
+
+          <div class="mini">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <h4>7-day onboarding plan</h4>
+            <p>Stop the chaos on day one. Set expectations, build confidence, and reduce early mistakes with a step-by-step ramp plan.</p>
+          </div>
+
+          <div class="mini">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7 11l3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h4>Retention playbook</h4>
+            <p>Build a weekly management cadence, performance scorecards, pay progression, and recognition routines that reduce quit risk.</p>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="grid-2">
+          <div class="offer">
+            <div class="offer-top">
+              <div>
+                <h3>Retention Sprint</h3>
+                <p>A fast engagement to fix the top reasons technicians leave in the first 90 days.</p>
+              </div>
+              <div class="badge">Best for immediate churn</div>
+            </div>
+            <div class="offer-body">
+              <ul class="list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Diagnose your current hiring and onboarding bottlenecks
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Install a 7-day onboarding plan your team can follow
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Create a 30-60-90 day retention roadmap
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Train managers on weekly check-ins and expectations
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="offer">
+            <div class="offer-top">
+              <div>
+                <h3>Ongoing Advisory</h3>
+                <p>Monthly guidance to keep your team stable and keep your pipeline of candidates strong.</p>
+              </div>
+              <div class="badge">Best for growth</div>
+            </div>
+            <div class="offer-body">
+              <ul class="list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Monthly retention score review and action plan
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Job ad refresh, interview improvements, and pipeline support
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Coaching for supervisors on feedback and accountability
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Templates, scripts, and tools that reduce management drag
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>How it works</h2>
+          <p>You get a clear plan, a simple rollout, and tools your managers can follow without guesswork.</p>
+        </div>
+
+        <div class="steps" aria-label="Process steps">
+          <div class="step">
+            <div class="n">1</div>
+            <h4>Audit</h4>
+            <p>I review your hiring flow, onboarding, and why technicians leave.</p>
+          </div>
+          <div class="step">
+            <div class="n">2</div>
+            <h4>Fix the first week</h4>
+            <p>We install a 7-day onboarding plan that sets expectations and pace.</p>
+          </div>
+          <div class="step">
+            <div class="n">3</div>
+            <h4>Build retention signals</h4>
+            <p>We add check-ins, scorecards, and manager routines that prevent quits.</p>
+          </div>
+          <div class="step">
+            <div class="n">4</div>
+            <h4>Stabilize and scale</h4>
+            <p>We improve recruiting quality and keep your team steady as you grow.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>Guidance tips and resources</h2>
+          <p>Use these to reduce early churn, even before we work together.</p>
+        </div>
+
+        <div class="grid-3" aria-label="Resources">
+          <div class="mini">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5a2 2 0 012-2h10l4 4v12a2 2 0 01-2 2H6a2 2 0 01-2-2z" stroke="currentColor" stroke-width="2"/><path d="M14 3v5h6" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h4>90-day retention checklist</h4>
+            <p>Set expectations, run check-ins, and prevent the most common quit triggers.</p>
+            <div style="margin-top: 12px"><a class="btn btn-ghost" href="#book">Get it</a></div>
+          </div>
+
+          <div class="mini">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 20l9-5-9-5-9 5 9 5z" stroke="currentColor" stroke-width="2"/><path d="M3 10l9-5 9 5" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h4>Manager weekly cadence</h4>
+            <p>A simple schedule for one-on-ones, ride-alongs, feedback, and recognition.</p>
+            <div style="margin-top: 12px"><a class="btn btn-ghost" href="#book">Send it</a></div>
+          </div>
+
+          <div class="mini">
+            <div class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M21 15a4 4 0 01-4 4H7l-4 3V7a4 4 0 014-4h10a4 4 0 014 4v8z" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <h4>Interview scorecard</h4>
+            <p>Stop hiring on vibes. Score skills, attitude, reliability, and coachability.</p>
+            <div style="margin-top: 12px"><a class="btn btn-ghost" href="#book">Request</a></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-title">
+          <h2>FAQ</h2>
+          <p>Quick answers so you know what to expect.</p>
+        </div>
+
+        <details>
+          <summary>Will this work if I already struggle to find applicants?</summary>
+          <p>Yes. We improve applicant quality by tightening the role definition, job ad messaging, screening, and the selection process. Then we keep the good ones with a structured first week and a clear 90-day plan.</p>
+        </details>
+
+        <details>
+          <summary>What if technicians leave because of pay?</summary>
+          <p>Pay matters. We review pay progression, incentives, and clarity around raises. Then we fix the non-pay issues that cause quits, such as poor onboarding, unclear expectations, weak management cadence, and lack of recognition.</p>
+        </details>
+
+        <details>
+          <summary>How fast can I see results?</summary>
+          <p>You can reduce early churn inside the first 7 to 30 days when you install a structured onboarding plan and weekly check-ins. Long-term stability improves as you tighten hiring and management routines.</p>
+        </details>
+
+        <details>
+          <summary>Do you work with specific trades?</summary>
+          <p>I work with home service businesses across HVAC, plumbing, electrical, cleaning, landscaping, pest control, and similar field service teams.</p>
+        </details>
+
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2>Stop rehiring the same role every month.</h2>
+            <p>Book a free retention audit and get a clear plan to keep technicians past 90 days.</p>
+          </div>
+          <a class="btn btn-primary" href="#book">Book a call</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <div style="font-weight: 900; color: var(--navy);">Technician Retention Consulting</div>
+          <div class="small">Navy + Mustard theme. Built for high conversion.</div>
+        </div>
+        <div class="small">
+          <div><strong>Next step:</strong> Add your calendar link and connect the form to your email tool.</div>
+          <div style="margin-top:6px">© <span id="year"></span> All rights reserved.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Replace this with your real booking link.
+    const CALENDAR_URL = "#";
+
+    // Replace this with your form handler endpoint.
+    // Example: a Zapier webhook, Make.com webhook, or your backend route.
+    const FORM_ENDPOINT = "";
+
+    // Update year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Wire all "Book" buttons to your calendar URL if provided
+    if (CALENDAR_URL && CALENDAR_URL !== "#") {
+      document.querySelectorAll('a[href="#book"]').forEach(a => a.setAttribute('href', CALENDAR_URL));
+    }
+
+    async function handleSubmit(event){
+      event.preventDefault();
+
+      const form = event.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      // Basic success UX
+      const btn = form.querySelector('button[type="submit"]');
+      const original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Submitting…";
+
+      try{
+        if (FORM_ENDPOINT){
+          const res = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+          });
+          if (!res.ok) throw new Error('Request failed');
+        }
+
+        form.reset();
+        btn.textContent = "Request received";
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = original;
+        }, 1400);
+      } catch(err){
+        btn.disabled = false;
+        btn.textContent = original;
+        alert('Something went wrong. Please try again, or email us directly.');
+      }
+
+      return false;
+    }
+  </script>
+</body>
+</html>
